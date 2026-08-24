@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Conversations | Admin Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-building-shield" style="color:var(--accent-gold); font-size:1.4rem;"></i>
+        <div class="sidebar-brand">BUILDPRO <span>ADMIN</span></div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="/admin/dashboard.html" class="sidebar-link"><i class="fas fa-chart-pie"></i> Executive Dashboard</a></li>
+        <li class="sidebar-item"><a href="/admin/clients.html" class="sidebar-link"><i class="fas fa-users"></i> Client Management</a></li>
+        <li class="sidebar-item"><a href="/admin/services.html" class="sidebar-link"><i class="fas fa-cogs"></i> Services Management</a></li>
+        <li class="sidebar-item"><a href="/admin/structures.html" class="sidebar-link"><i class="fas fa-home"></i> Structures & Prices</a></li>
+        <li class="sidebar-item"><a href="/admin/requests.html" class="sidebar-link"><i class="fas fa-file-signature"></i> Project Requests</a></li>
+        <li class="sidebar-item"><a href="/admin/projects.html" class="sidebar-link"><i class="fas fa-hard-hat"></i> Active Projects</a></li>
+        <li class="sidebar-item"><a href="/admin/quotations.html" class="sidebar-link"><i class="fas fa-calculator"></i> Quotations Builder</a></li>
+        <li class="sidebar-item"><a href="/admin/payments.html" class="sidebar-link"><i class="fas fa-money-check-alt"></i> Payment Verifications</a></li>
+        <li class="sidebar-item"><a href="/admin/messages.html" class="sidebar-link active"><i class="fas fa-comments"></i> Client Messages</a></li>
+        <li class="sidebar-item"><a href="/admin/settings.html" class="sidebar-link"><i class="fas fa-sliders-h"></i> System Settings</a></li>
+      </ul>
+      <div class="sidebar-user" id="admin-sidebar-user-info"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1 style="font-size:1.8rem;">Client Communications Center</h1>
+          <p style="color:var(--text-muted);">Reply to client site inquiries and project update requests.</p>
+        </div>
+      </div>
+
+      <div class="chat-box">
+        <div id="admin-chat-messages" class="chat-messages">
+          <!-- Rendered via script -->
+        </div>
+
+        <form id="admin-chat-form" class="chat-input-bar">
+          <input type="text" name="message_text" required placeholder="Type reply to client..." class="btn btn-outline" style="flex-grow:1; text-align:left; background:var(--bg-light);">
+          <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Reply</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.protectPage('admin');
+      const chatBox = document.getElementById('admin-chat-messages');
+      const form = document.getElementById('admin-chat-form');
+
+      async function loadMessages() {
+        try {
+          const res = await apiRequest('/messages');
+          if (res.success) {
+            const user = Auth.getUser();
+            chatBox.innerHTML = res.messages.map(m => `
+              <div class="msg-bubble ${m.sender_id === user.id ? 'msg-outgoing' : 'msg-incoming'}">
+                <small style="font-size:0.7rem; opacity:0.8; display:block;">${m.sender_name || 'User'}</small>
+                <div>${m.message}</div>
+              </div>
+            `).join('');
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+        } catch (err) {}
+      }
+
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const msg = form.message_text.value.trim();
+          if (!msg) return;
+
+          try {
+            const res = await apiRequest('/messages', 'POST', { message: msg });
+            if (res.success) {
+              form.message_text.value = '';
+              loadMessages();
+            }
+          } catch (err) {}
+        });
+      }
+
+      loadMessages();
+    });
+  </script>
+</body>
+</html>

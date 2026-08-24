@@ -1,0 +1,20 @@
+{
+  "name": "buildpro-engineering-platform",
+  "version": "1.0.0",
+  "description": "Full-stack web application for BUILDPRO Engineering & Construction Management System (Nigeria)",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "postinstall": "cd backend && npm install"
+  },
+  "keywords": [
+    "construction",
+    "engineering",
+    "nigeria",
+    "supabase",
+    "naira",
+    "express"
+  ],
+  "author": "BUILDPRO Technical Engineering Team",
+  "license": "ISC"
+}

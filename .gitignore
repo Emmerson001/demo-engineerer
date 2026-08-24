@@ -1,0 +1,47 @@
+# ==============================
+# Node.js / NPM
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.local
+.env.*.local
+backend/.env
+
+# ==============================
+# Uploaded Files (user content)
+# ==============================
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# ==============================
+# Build & Distribution
+# ==============================
+dist/
+build/
+.cache/
+
+# ==============================
+# OS / Editor Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ==============================
+# Logs
+# ==============================
+logs/
+*.log

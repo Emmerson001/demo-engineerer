@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Requests | Client Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-building" style="color:var(--accent-gold); font-size:1.4rem;"></i>
+        <div class="sidebar-brand">BUILDPRO <span>CLIENT</span></div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="/client/dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard Overview</a></li>
+        <li class="sidebar-item"><a href="/client/requests.html" class="sidebar-link active"><i class="fas fa-paper-plane"></i> My Project Requests</a></li>
+        <li class="sidebar-item"><a href="/client/projects.html" class="sidebar-link"><i class="fas fa-hard-hat"></i> Active Projects</a></li>
+        <li class="sidebar-item"><a href="/client/quotations.html" class="sidebar-link"><i class="fas fa-file-invoice-dollar"></i> Quotations</a></li>
+        <li class="sidebar-item"><a href="/client/payments.html" class="sidebar-link"><i class="fas fa-wallet"></i> Payments & Proofs</a></li>
+        <li class="sidebar-item"><a href="/client/messages.html" class="sidebar-link"><i class="fas fa-comments"></i> Messages & Support</a></li>
+        <li class="sidebar-item"><a href="/client/notifications.html" class="sidebar-link"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li class="sidebar-item"><a href="/client/profile.html" class="sidebar-link"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+      </ul>
+      <div class="sidebar-user" id="sidebar-user-info"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1 style="font-size:1.8rem;">Project Request System</h1>
+          <p style="color:var(--text-muted);">Submit construction requests for site review and itemized Naira (₦) quotations.</p>
+        </div>
+        <button onclick="openModal('request-wizard-modal')" class="btn btn-primary"><i class="fas fa-plus"></i> Submit New Project Request</button>
+      </div>
+
+      <!-- PAST REQUESTS TABLE -->
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Project Type</th>
+              <th>Location & Site Address</th>
+              <th>Desired Specs</th>
+              <th>Estimated Budget (₦)</th>
+              <th>Status</th>
+              <th>Submission Date</th>
+            </tr>
+          </thead>
+          <tbody id="client-requests-table-body">
+            <!-- Loaded via client.js -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- 5-STEP REQUEST WIZARD MODAL -->
+  <div id="request-wizard-modal" class="modal-overlay">
+    <div class="modal-content" style="max-width:720px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h3 style="font-size:1.4rem;"><i class="fas fa-hard-hat" style="color:var(--accent-gold);"></i> Request a Construction Project</h3>
+        <button onclick="closeModal('request-wizard-modal')" style="background:none; border:none; font-size:1.2rem; cursor:pointer;"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="client-request-form" enctype="multipart/form-data" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- STEP 1: SERVICE & STRUCTURE -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Project Category / Type *</label>
+            <input type="text" name="project_type" required placeholder="e.g. 4 Bedroom Duplex Construction" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+          </div>
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Structure Package (Optional)</label>
+            <select name="structure_id" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+              <option value="">-- Select Package --</option>
+              <option value="r1000000-0000-0000-0000-000000000001">2 Bedroom Bungalow (₦25,000,000)</option>
+              <option value="r1000000-0000-0000-0000-000000000002">3 Bedroom Bungalow (₦35,000,000)</option>
+              <option value="r1000000-0000-0000-0000-000000000003">4 Bedroom Duplex (₦55,000,000)</option>
+              <option value="r1000000-0000-0000-0000-000000000004">5 Bedroom Luxury Duplex (₦85,000,000)</option>
+              <option value="r1000000-0000-0000-0000-000000000005">Standard Swimming Pool (₦8,500,000)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- STEP 2: LOCATION & SITE DETAILS -->
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">State / City Location *</label>
+            <input type="text" name="location" required placeholder="Lekki, Lagos" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+          </div>
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Land Size / Plot Dimensions</label>
+            <input type="text" name="land_size" placeholder="600 sqm (1 Full Plot)" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+          </div>
+        </div>
+
+        <div>
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Property Site Address *</label>
+          <input type="text" name="property_address" required placeholder="Plot 14, Admiralty Way, Lekki Phase 1, Lagos" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+        </div>
+
+        <!-- STEP 3: DESIRED SPECS & BUDGET IN ₦ -->
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;">
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Bedrooms</label>
+            <input type="number" name="desired_bedrooms" value="4" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+          </div>
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Floors / Storeys</label>
+            <input type="number" name="desired_floors" value="2" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+          </div>
+          <div>
+            <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Estimated Budget (₦) *</label>
+            <input type="number" name="budget" required placeholder="55000000" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+          </div>
+        </div>
+
+        <!-- STEP 4: DESCRIPTION & FILE DRAWINGS UPLOAD -->
+        <div>
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Project Description & Specific Requirements *</label>
+          <textarea name="description" rows="3" required placeholder="Provide details regarding layout preferences, pool integration, roofing choice..." class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light); font-family:inherit;"></textarea>
+        </div>
+
+        <div>
+          <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Upload Land Survey / Architectural Drawings / Photos</label>
+          <input type="file" name="attachments" multiple accept="image/*,.pdf,.doc,.docx" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+        </div>
+
+        <!-- STEP 5: SUBMIT -->
+        <button type="submit" class="btn btn-primary" style="padding:14px; font-size:1rem; margin-top:8px;">
+          <i class="fas fa-paper-plane"></i> Submit Request to Engineering Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/client.js"></script>
+  <script>
+    // Load Past Requests Table
+    document.addEventListener('DOMContentLoaded', async () => {
+      const body = document.getElementById('client-requests-table-body');
+      if (body) {
+        try {
+          const res = await apiRequest('/project-requests');
+          if (res.success && res.requests.length > 0) {
+            body.innerHTML = res.requests.map(r => `
+              <tr>
+                <td><strong>${r.project_type}</strong></td>
+                <td>${r.location}<br><small style="color:var(--text-muted);">${r.property_address}</small></td>
+                <td>${r.desired_bedrooms} Beds / ${r.desired_floors} Flrs</td>
+                <td><strong class="naira-price" style="font-size:0.95rem;">${formatNaira(r.budget)}</strong></td>
+                <td>${getStatusBadgeHTML(r.status)}</td>
+                <td>${new Date(r.created_at).toLocaleDateString('en-NG')}</td>
+              </tr>
+            `).join('');
+          } else {
+            body.innerHTML = '<tr><td colspan="6" style="text-align:center;">No project requests submitted yet.</td></tr>';
+          }
+        } catch (err) {}
+      }
+    });
+  </script>
+</body>
+</html>

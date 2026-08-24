@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Projects | Client Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-building" style="color:var(--accent-gold); font-size:1.4rem;"></i>
+        <div class="sidebar-brand">BUILDPRO <span>CLIENT</span></div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="/client/dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard Overview</a></li>
+        <li class="sidebar-item"><a href="/client/requests.html" class="sidebar-link"><i class="fas fa-paper-plane"></i> My Project Requests</a></li>
+        <li class="sidebar-item"><a href="/client/projects.html" class="sidebar-link active"><i class="fas fa-hard-hat"></i> Active Projects</a></li>
+        <li class="sidebar-item"><a href="/client/quotations.html" class="sidebar-link"><i class="fas fa-file-invoice-dollar"></i> Quotations</a></li>
+        <li class="sidebar-item"><a href="/client/payments.html" class="sidebar-link"><i class="fas fa-wallet"></i> Payments & Proofs</a></li>
+        <li class="sidebar-item"><a href="/client/messages.html" class="sidebar-link"><i class="fas fa-comments"></i> Messages & Support</a></li>
+        <li class="sidebar-item"><a href="/client/notifications.html" class="sidebar-link"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li class="sidebar-item"><a href="/client/profile.html" class="sidebar-link"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+      </ul>
+      <div class="sidebar-user" id="sidebar-user-info"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1 style="font-size:1.8rem;">Active Construction Projects</h1>
+          <p style="color:var(--text-muted);">Real-time tracking of site progress, milestone stages, and contract budgets.</p>
+        </div>
+      </div>
+
+      <div id="client-projects-list">
+        <!-- Rendered dynamically via client.js -->
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/client.js"></script>
+</body>
+</html>

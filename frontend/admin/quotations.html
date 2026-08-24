@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotations Builder | Admin Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-building-shield" style="color:var(--accent-gold); font-size:1.4rem;"></i>
+        <div class="sidebar-brand">BUILDPRO <span>ADMIN</span></div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="/admin/dashboard.html" class="sidebar-link"><i class="fas fa-chart-pie"></i> Executive Dashboard</a></li>
+        <li class="sidebar-item"><a href="/admin/clients.html" class="sidebar-link"><i class="fas fa-users"></i> Client Management</a></li>
+        <li class="sidebar-item"><a href="/admin/services.html" class="sidebar-link"><i class="fas fa-cogs"></i> Services Management</a></li>
+        <li class="sidebar-item"><a href="/admin/structures.html" class="sidebar-link"><i class="fas fa-home"></i> Structures & Prices</a></li>
+        <li class="sidebar-item"><a href="/admin/requests.html" class="sidebar-link"><i class="fas fa-file-signature"></i> Project Requests</a></li>
+        <li class="sidebar-item"><a href="/admin/projects.html" class="sidebar-link"><i class="fas fa-hard-hat"></i> Active Projects</a></li>
+        <li class="sidebar-item"><a href="/admin/quotations.html" class="sidebar-link active"><i class="fas fa-calculator"></i> Quotations Builder</a></li>
+        <li class="sidebar-item"><a href="/admin/payments.html" class="sidebar-link"><i class="fas fa-money-check-alt"></i> Payment Verifications</a></li>
+        <li class="sidebar-item"><a href="/admin/messages.html" class="sidebar-link"><i class="fas fa-comments"></i> Client Messages</a></li>
+        <li class="sidebar-item"><a href="/admin/settings.html" class="sidebar-link"><i class="fas fa-sliders-h"></i> System Settings</a></li>
+      </ul>
+      <div class="sidebar-user" id="admin-sidebar-user-info"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1 style="font-size:1.8rem;">Issued Quotations & Financial Estimates</h1>
+          <p style="color:var(--text-muted);">View all client quotations with materials, labor, engineering fees, and 7.5% Nigerian VAT.</p>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Quote #</th>
+              <th>Client Name</th>
+              <th>Description</th>
+              <th>Total Amount (₦)</th>
+              <th>Status</th>
+              <th>Issue Date</th>
+            </tr>
+          </thead>
+          <tbody id="admin-quotations-table-body">
+            <!-- Loaded via script -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/admin.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const body = document.getElementById('admin-quotations-table-body');
+      if (body) {
+        try {
+          const res = await apiRequest('/quotations');
+          if (res.success && res.quotations.length > 0) {
+            body.innerHTML = res.quotations.map(q => `
+              <tr>
+                <td><strong style="color:var(--accent-gold);">${q.quote_number}</strong></td>
+                <td>${q.client_name || 'Client'}</td>
+                <td>${q.description}</td>
+                <td><strong class="naira-price" style="font-size:0.95rem;">${formatNaira(q.total_amount)}</strong></td>
+                <td>${getStatusBadgeHTML(q.status)}</td>
+                <td>${new Date(q.created_at).toLocaleDateString('en-NG')}</td>
+              </tr>
+            `).join('');
+          } else {
+            body.innerHTML = '<tr><td colspan="6" style="text-align:center;">No quotations generated yet.</td></tr>';
+          }
+        } catch (err) {}
+      }
+    });
+  </script>
+</body>
+</html>

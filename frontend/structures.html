@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Structures & Projects Catalog | BUILDPRO</title>
+  <meta name="description" content="Browse bungalows, duplexes, swimming pool designs, and commercial buildings with prices in Nigerian Naira (₦). Filter by category, bedrooms, floors, and price range.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="brand-logo">
+        <i class="fas fa-building"></i>
+        <span>BUILDPRO</span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="/" class="nav-link">Home</a></li>
+        <li><a href="/about.html" class="nav-link">About Us</a></li>
+        <li><a href="/services.html" class="nav-link">Services</a></li>
+        <li><a href="/structures.html" class="nav-link active">Structures & Projects</a></li>
+        <li><a href="/contact.html" class="nav-link">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions"></div>
+      <button class="mobile-toggler"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section style="background: var(--primary-dark); color: #FFF; padding: 60px 0; text-align: center;">
+    <div class="container">
+      <h1 style="color:#FFF; font-size:2.5rem; margin-bottom:12px;">Structures & Project Packages</h1>
+      <p style="color:#94A3B8;">Explore our signature architectural bungalow, duplex, pool, and commercial models with starting Naira (₦) prices.</p>
+    </div>
+  </section>
+
+  <!-- MULTI-FILTER BAR -->
+  <section style="background:var(--bg-white); padding:24px 0; border-bottom:1px solid var(--border-color);">
+    <div class="container">
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap:16px; align-items:center;">
+        <div>
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">CATEGORY</label>
+          <select id="filter-category" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+            <option value="All">All Categories</option>
+            <option value="Residential">Residential Houses</option>
+            <option value="Pools">Swimming Pools</option>
+            <option value="Commercial">Commercial Buildings</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">BEDROOMS</label>
+          <select id="filter-bedrooms" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+            <option value="Any">Any Bedrooms</option>
+            <option value="2">2 Bedrooms</option>
+            <option value="3">3 Bedrooms</option>
+            <option value="4">4 Bedrooms</option>
+            <option value="5">5 Bedrooms</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">FLOORS</label>
+          <select id="filter-floors" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+            <option value="Any">Any Floors</option>
+            <option value="1">1 Storey (Bungalow)</option>
+            <option value="2">2 Storey (Duplex)</option>
+            <option value="4">4 Storey (Commercial)</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-size:0.8rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">SEARCH KEYWORDS</label>
+          <input type="text" id="filter-search" placeholder="e.g. Duplex, Pool..." class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURES CATALOG GRID -->
+  <section style="padding: 60px 0;">
+    <div class="container">
+      <div id="structures-catalog-grid" class="cards-grid">
+        <!-- Loaded via structures.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        &copy; 2026 BUILDPRO ENGINEERING & CONSTRUCTION. All prices displayed in Nigerian Naira (₦).
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script src="/assets/js/structures.js"></script>
+</body>
+</html>

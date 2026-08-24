@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Registration | BUILDPRO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body style="background:var(--primary-dark); min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:20px;">
+
+  <div style="background:var(--bg-white); width:100%; max-width:500px; border-radius:var(--radius-md); padding:40px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.5);">
+    <div style="text-align:center; margin-bottom:24px;">
+      <a href="/" class="brand-logo" style="justify-content:center; margin-bottom:8px;">
+        <i class="fas fa-building" style="color:var(--accent-gold);"></i> BUILDPRO
+      </a>
+      <p style="color:var(--text-muted); font-size:0.9rem;">Create a Client Account to Request Projects & Track Quotations</p>
+    </div>
+
+    <form id="register-form" style="display:flex; flex-direction:column; gap:16px;">
+      <div>
+        <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Full Name *</label>
+        <input type="text" id="reg-name" required placeholder="Chief Emeka Okafor" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+      </div>
+
+      <div>
+        <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Email Address *</label>
+        <input type="email" id="reg-email" required placeholder="emeka@example.ng" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+      </div>
+
+      <div>
+        <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Phone Number *</label>
+        <input type="tel" id="reg-phone" required placeholder="+234 802 987 6543" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+      </div>
+
+      <div>
+        <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Property / Residential Address</label>
+        <input type="text" id="reg-address" placeholder="Banana Island, Ikoyi, Lagos" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+      </div>
+
+      <div>
+        <label style="font-size:0.85rem; font-weight:700; display:block; margin-bottom:4px;">Password *</label>
+        <input type="password" id="reg-password" required placeholder="At least 6 characters" class="btn btn-outline" style="width:100%; text-align:left; background:var(--bg-light);">
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="padding:14px; font-size:1rem; margin-top:8px;">
+        <i class="fas fa-user-plus"></i> Create Client Account
+      </button>
+    </form>
+
+    <div style="margin-top:20px; text-align:center; font-size:0.85rem; color:var(--text-muted);">
+      Already have an account? <a href="/login.html" style="color:var(--accent-gold); font-weight:700;">Login Here</a>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        full_name: document.getElementById('reg-name').value,
+        email: document.getElementById('reg-email').value,
+        phone: document.getElementById('reg-phone').value,
+        address: document.getElementById('reg-address').value,
+        password: document.getElementById('reg-password').value
+      };
+      try {
+        await Auth.register(data);
+      } catch (err) {}
+    });
+  </script>
+</body>
+</html>

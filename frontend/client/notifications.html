@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications | Client Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/dashboard.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <i class="fas fa-building" style="color:var(--accent-gold); font-size:1.4rem;"></i>
+        <div class="sidebar-brand">BUILDPRO <span>CLIENT</span></div>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="sidebar-item"><a href="/client/dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> Dashboard Overview</a></li>
+        <li class="sidebar-item"><a href="/client/requests.html" class="sidebar-link"><i class="fas fa-paper-plane"></i> My Project Requests</a></li>
+        <li class="sidebar-item"><a href="/client/projects.html" class="sidebar-link"><i class="fas fa-hard-hat"></i> Active Projects</a></li>
+        <li class="sidebar-item"><a href="/client/quotations.html" class="sidebar-link"><i class="fas fa-file-invoice-dollar"></i> Quotations</a></li>
+        <li class="sidebar-item"><a href="/client/payments.html" class="sidebar-link"><i class="fas fa-wallet"></i> Payments & Proofs</a></li>
+        <li class="sidebar-item"><a href="/client/messages.html" class="sidebar-link"><i class="fas fa-comments"></i> Messages & Support</a></li>
+        <li class="sidebar-item"><a href="/client/notifications.html" class="sidebar-link active"><i class="fas fa-bell"></i> Notifications</a></li>
+        <li class="sidebar-item"><a href="/client/profile.html" class="sidebar-link"><i class="fas fa-user-cog"></i> Profile Settings</a></li>
+      </ul>
+      <div class="sidebar-user" id="sidebar-user-info"></div>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1 style="font-size:1.8rem;">System Notifications</h1>
+          <p style="color:var(--text-muted);">Real-time alerts regarding request status, quotations, and progress updates.</p>
+        </div>
+      </div>
+
+      <div id="client-notifications-list" style="display:flex; flex-direction:column; gap:16px;">
+        <!-- Dynamically loaded -->
+      </div>
+    </main>
+  </div>
+
+  <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/api.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      Auth.protectPage('client');
+      const container = document.getElementById('client-notifications-list');
+      if (!container) return;
+
+      try {
+        const res = await apiRequest('/notifications');
+        if (res.success && res.notifications.length > 0) {
+          container.innerHTML = res.notifications.map(n => `
+            <div style="background:var(--bg-white); padding:20px; border-radius:var(--radius-sm); border:1px solid var(--border-color); display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <strong style="font-size:1.05rem; display:block; margin-bottom:4px;">${n.title}</strong>
+                <p style="color:var(--text-muted); font-size:0.9rem;">${n.message}</p>
+                <small style="color:var(--text-muted); font-size:0.75rem;">${new Date(n.created_at).toLocaleString('en-NG')}</small>
+              </div>
+              ${n.link ? `<a href="${n.link}" class="btn btn-outline btn-sm">View Details</a>` : ''}
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = '<div style="text-align:center; padding:40px;">No notifications.</div>';
+        }
+      } catch (err) {}
+    });
+  </script>
+</body>
+</html>
